@@ -1,15 +1,17 @@
 :root {
 	color-scheme: light dark;
-	--bg: #fafafa;
-	--fg: #222;
-	--muted: #5c5c5c;
+	--bg: #fff;
+	--fg: #1c1c1e;
+	--muted: #63636b;
+	--line: #e4e4e8;
 }
 
 @media (prefers-color-scheme: dark) {
 	:root {
-		--bg: #222;
-		--fg: #fafafa;
-		--muted: #b5b5b5;
+		--bg: #18181b;
+		--fg: #ededf0;
+		--muted: #a0a0aa;
+		--line: #333338;
 	}
 }
 
@@ -22,68 +24,81 @@
 body {
 	background: var(--bg);
 	color: var(--fg);
-	font: 1.125rem/1.5 system-ui, sans-serif;
+	font: 1.0625rem/1.55 system-ui, sans-serif;
 }
 
 main {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: center;
-	gap: 1.25rem;
+	display: grid;
+	gap: 2.5rem;
+	align-content: center;
+	max-width: 40rem;
 	min-height: 100vh;
-	padding: 2rem 1.5rem;
-	text-align: center;
+	margin: 0 auto;
+	padding: 3rem 1.5rem;
 }
 
-h1 {
-	font-size: clamp(2.25rem, 8vw, 3.75rem);
-	line-height: 1.1;
+header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 1.25rem 1.5rem;
+}
+
+header div {
+	flex: 1 1 16rem;
 }
 
 img {
 	border-radius: 50%;
 }
 
+h1 {
+	font-size: 2rem;
+	line-height: 1.2;
+	letter-spacing: -0.02em;
+	margin-bottom: 0.25rem;
+}
+
+h2 {
+	color: var(--muted);
+	font-size: 0.9375rem;
+	font-weight: 600;
+	margin-bottom: 0.75rem;
+}
+
 a {
 	color: inherit;
+	font-weight: 600;
+	text-decoration-color: var(--muted);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
 }
 
-.tagline {
-	font-size: 1.375rem;
-	max-width: 32rem;
+a:hover {
+	text-decoration-color: currentColor;
 }
 
-.muted,
-.projects span {
+.muted {
 	color: var(--muted);
 }
 
-.projects {
+.tagline {
+	font-size: 1.5rem;
+	line-height: 1.35;
+	letter-spacing: -0.01em;
+	text-wrap: balance;
+}
+
+ul {
+	display: grid;
+	gap: 1rem;
 	list-style: none;
 }
 
-.projects li + li {
-	margin-top: 0.75rem;
-}
-
-.projects span {
-	display: block;
-	font-size: 1rem;
-}
-
-.links {
+nav {
 	display: flex;
-	gap: 0.75rem;
-}
-
-.links a {
-	padding: 0.5rem;
-}
-
-.links svg {
-	display: block;
-	width: 2.25rem;
-	height: 2.25rem;
-	fill: currentColor;
+	flex-wrap: wrap;
+	gap: 0.75rem 1.5rem;
+	border-top: 1px solid var(--line);
+	padding-top: 1.5rem;
 }
